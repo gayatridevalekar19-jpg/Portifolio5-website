@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gayatri Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+html{scroll-behavior:smooth;}
+body{
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    background:#0a192f;
+    color:white;
+}
+
+/* PARTICLE BACKGROUND */
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+
+/* HEADER */
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px 20px;   
+    background:white;
+    z-index:1000;
+    flex-wrap:wrap;      
+}
+.header-left{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.header-left img{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    border:2px solid #64ffda;
+}
+
+
+/* LOGO */
+.logo{
+    color:#0a192f;
+    font-weight:700;
+    font-size:20px;
+}
+
+/* NAV */
+nav a{
+    margin-left:20px;
+    color:#0a192f;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+}
+
+nav a.active, nav a:hover{
+    color:#0077b6;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* CARD */
+.card{
+     width:400px;
+    height:300px;
+    backdrop-filter: blur(12px);
+    background: rgba(255,255,255,0.05);
+    border-radius:20px;
+    border:1px solid rgba(255,255,255,0.1);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.card img{
+    width:120px;
+    height:120px; 
+    border-radius:50%;
+    margin-bottom:10px;
+    border:2px solid #64ffda;
+}
+.card h1{
+    font-size:30px;
+    margin:0;
+    color:#e6f1ff;
+}
+
+/* PARAGRAPH */
+.card p{
+    font-size:14px;
+    color:#8892b0;
+    margin-top:10px;
+}
+
+.typing{
+    color:#64ffda;
+    height:22px;
+}
+
+/* SECTION */
+.section{
+    padding:125px 20px;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    scroll-margin-top:100px;  
+}
+.box{
+    max-width:600px;
+    margin:auto;
+    background: rgba(255,255,255,0.05);
+    padding:20px;
+    border-radius:15px;
+
+}
+
+/* SKILLS */
+.skill{
+    text-align:left;
+    margin:15px 0;
+    color:#ccd6f6;
+}
+/* PROJECT CARDS */
+.projects{
+    display:flex;
+    flex-direction:column;   
+    align-items:center;     
+    gap:15px;
+}
+
+.project{
+    width:300px;
+    padding:20px;
+    background:rgba(255,255,255,0.05);
+    border-radius:15px;
+    transition:0.3s;
+    text-decoration:none;
+    color:#ccd6f6;
+    display:block;
+}
+
+.project:hover{
+    transform:translateY(-10px);
+    color:#64ffda;
+}
+/* FOOTER */
+footer{
+    padding:20px;
+    text-align:center;
+    background:#020c1b;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+header{
+    flex-direction:column;
+    align-items:flex-start;
+}
+nav{
+    width:100%;
+    justify-content:center;
+}
+nav a{
+    font-size:12px;
+    margin:5px;
+}
+.card{
+    width:90%;
+    height:auto;
+}
+.project{
+    width:90%;
+}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<header>
+<div class="header-left">
+    <img src="Self.jpeg">
+    <div class="logo">Gayatri Ravindra Devalekar</div>
+</div>
+<nav>
+<a href="#home" class="nav-link">Home</a>
+<a href="#about" class="nav-link">About</a>
+<a href="#skills" class="nav-link">Skills</a>
+<a href="#certifications" class="nav-link">Certifications</a>
+<a href="#achievements" class="nav-link">Achievements</a>
+<a href="#projects" class="nav-link">Projects</a>
+<a href="#contact" class="nav-link">Contact</a>
+
+</nav>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="home">
+<div class="card">
+<img src="Self.jpeg">
+<h1>Hey there, I am Gayatri</h1>
+<div class="typing" id="typing"></div>
+</div>
+</div>
+
+<!-- ABOUT -->
+<div class="section" id="about">
+<h1>About Me</h1>
+<div class="box">
+A First-Year Computer Engineering Student passionate about coding and technology.I love building creative projects and learning new skills every day.Passionate Computer Engineering student exploring development and building projects.
+</div>
+</div>
+
+<!-- SKILLS -->
+<div class="section" id="skills">
+<h1>Skills</h1>
+
+<div class="projects">
+<div class="project">HTML</div>
+<div class="project">CSS</div>
+<div class="project">JavaScript</div>
+<div class="project">C Programming</div>
+</div>
+</div>
+
+<!-- CERTIFICATIONS -->
+<div class="section" id="certifications">
+<h1>Certifications</h1>
+
+<div class="projects">
+
+<a href="Linux.jpeg" target="_blank" class="project">
+    Linux certification 
+</a>
+
+<a href="Cisco.pdf" target="_blank" class="project">
+    Cisco certification
+</a>
+
+<a href="IBM.jpeg" target="_blank" class="project">
+    Javascript course by IBM 
+</a>
+<a href="AI.pdf" target="_blank" class="project">
+    AI online cousese by Anthropic
+</a>
+
+
+</div>
+</div>
+<div class="section" id="achievements">
+<h1>Achievements</h1>
+
+<div class="projects">
+
+<a href="CET.pdf" target="_blank" class="project">
+CET exam result
+</a>
+
+<a href="1st sem.jpeg" target="_blank" class="project">
+1st Sem marksheet
+</a>
+
+<a href="Sports.pdf" target="_blank" class="project">
+Inter-school sports competition
+</a>
+
+</div>
+</div>
+<!-- PROJECTS -->
+<div class="section" id="projects">
+<h1>Projects</h1>
+
+<div class="projects">
+
+<a href=" https://gayatridevalekar19-jpg.github.io/Hotel25-website/" target="_blank" class="project">
+    Hotel Website
+</a>
+
+<a href="DEE.mp4" target="_blank" class="project">
+    Binary code detector
+</a>
+
+<a href="Linux.pdf" target="_blank" class="project">
+    Library management system
+</a>
+
+</div>
+</div>
+
+<!-- CONTACT -->
+<div class="section" id="contact">
+    <h1>Contact</h1>
+    <div class="box">
+       <p>Mobile no. : <a href="tel:9270281784">9270281784</a></p>
+       <p>Email : <a href="mailto:gayatridevalekar19@gmail.com">gayatridevalekar19@gmail.com</a></p>
+       <p>LinkedIn : <a href="https://www.linkedin.com/in/gayatridevlekr25?utm_source=share_via&utm_content=profile&utm_medium=member_android">Linkedin profile id</a></p>
+        <p>GitHub : <a href="https://github.com/gayatridevalekar19-jpg">https://github.com/gayatridevalekar19-jpg</a></p>
+</div>
+</div>
+<footer>© 2026 Gayatri Devalekar | All Rights Reserved</footer>
+
+<script>
+// Typing
+const texts=["Computer Engineering Student","Web Developer","Tech Enthusiast"];
+let i=0,j=0,del=false;
+function type(){
+let t=texts[i];
+document.getElementById("typing").innerHTML=t.substring(0,j);
+if(!del){j++;if(j>t.length){del=true;setTimeout(type,1000);return;}}
+else{j--;if(j<0){del=false;i=(i+1)%texts.length;}}
+setTimeout(type,100);
+}
+type();
+
+// NAV ACTIVE
+const secs=document.querySelectorAll("div[id]");
+const links=document.querySelectorAll(".nav-link");
+window.addEventListener("scroll",()=>{
+let cur="";
+secs.forEach(sec=>{
+if(pageYOffset>=sec.offsetTop-100){cur=sec.id;}
+});
+links.forEach(l=>{
+l.classList.remove("active");
+if(l.href.includes(cur)) l.classList.add("active");
+});
+});
+</script>
+
+</body>
+</html>         
